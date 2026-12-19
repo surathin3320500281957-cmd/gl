@@ -152,7 +152,16 @@ select.filter-select:hover{border-color:#8A8578;}
 .clar-zone{margin:18px 0 22px;}
 .clar-chips{display:flex;flex-wrap:wrap;gap:10px;}
 .clar-chip{--c:#8A8A8A;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;border:2px solid color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 8%,transparent);color:inherit;font:inherit;font-size:13px;font-weight:700;cursor:pointer;line-height:1.2;transition:background .12s,box-shadow .12s,opacity .12s;}
-.clar-chip .dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none;}
+.clar-chip .ck{width:15px;height:15px;box-sizing:border-box;border-radius:4px;border:2px solid var(--c);flex:none;display:inline-flex;align-items:center;justify-content:center;background:transparent;}
+.clar-chip.active .ck{background:#fff;border-color:#fff;}
+.clar-chip.active .ck::after{content:"\2713";color:var(--c);font-size:12px;font-weight:900;line-height:1;}
+.br-card .ck{width:16px;height:16px;box-sizing:border-box;border-radius:4px;border:2px solid var(--c);display:inline-flex;align-items:center;justify-content:center;margin-right:7px;vertical-align:-3px;background:transparent;}
+.br-card.active .ck{background:var(--c);}
+.br-card.active .ck::after{content:"\2713";color:#fff;font-size:12px;font-weight:900;line-height:1;}
+.kck{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;box-sizing:border-box;border:2px solid #fff;border-radius:5px;font-size:13px;font-weight:900;line-height:1;margin-bottom:6px;color:#fff;}
+.kck.all{background:#fff;color:var(--k);}
+.bk{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;box-sizing:border-box;border:2px solid currentColor;border-radius:4px;margin-right:6px;vertical-align:-2px;opacity:.5;font-size:10px;font-weight:900;line-height:1;}
+.bk.on{background:#3A44C4;border-color:#3A44C4;color:#fff;opacity:1;}
 .clar-chip .cnt{font-weight:800;}
 .clar-chip .amt{font-weight:500;font-size:.85em;opacity:.8;}
 .clar-chip.active{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 3px 10px color-mix(in srgb,var(--c) 50%,transparent);}
@@ -956,8 +965,8 @@ footer{max-width:1440px; margin:0 auto; padding:0 24px 40px; color:var(--text-fa
     return m;
   })();
   function clarChipsHtml(items, selected, unit){
-    return items.map(it => '<button type="button" class="clar-chip'+(selected.includes(it.label)?' active':'')+(it.count===0?' zero':'')+'" style="--c:'+(CLAR_COLOR[it.label]||'#8A8A8A')+'" data-clar="'+encodeURIComponent(it.label)+'" aria-pressed="'+selected.includes(it.label)+'">'
-      +'<span class="dot"></span><span>'+it.label+'</span><span class="cnt">'+fmtInt(it.count)+' '+unit+'</span><span class="amt">'+fmtMoney(it.amt)+' บาท</span></button>').join('')
+    return items.map(it => '<button type="button" class="clar-chip'+(selected.includes(it.label)?' active':'')+(it.count===0?' zero':'')+'" style="--c:'+(CLAR_COLOR[it.label]||'#8A8A8A')+'" data-clar="'+encodeURIComponent(it.label)+'" role="checkbox" aria-checked="'+selected.includes(it.label)+'">'
+      +'<span class="ck"></span><span>'+it.label+'</span><span class="cnt">'+fmtInt(it.count)+' '+unit+'</span><span class="amt">'+fmtMoney(it.amt)+' บาท</span></button>').join('')
       + '<button type="button" class="clar-all" data-clar="__all">ล้างการเลือก</button>';
   }
   function clarToggle(cur, label){
@@ -969,6 +978,11 @@ footer{max-width:1440px; margin:0 auto; padding:0 24px 40px; color:var(--text-fa
   }
 
   window.__clar = { html: clarChipsHtml, toggle: clarToggle, color: CLAR_COLOR };
+  window.__clar.kck = (sel, names, color) => {
+    const n = names.filter(x => sel.includes(x)).length;
+    const s = n === 0 ? 'none' : (n === names.length ? 'all' : 'part');
+    return '<span class="kck ' + s + '" style="--k:' + color + '" aria-hidden="true">' + (s === 'all' ? '\u2713' : s === 'part' ? '\u2013' : '') + '</span>';
+  };
 
   // ---------- State ----------
   const state = {
@@ -1310,7 +1324,7 @@ footer{max-width:1440px; margin:0 auto; padding:0 24px 40px; color:var(--text-fa
       return `
         <button class="bar-row ${isActive?'active':''}" data-val="${encodeURIComponent(d.label)}" title="${d.label}">
           <div class="bar-label-line">
-            <span class="bar-label">${d.label}</span>
+            <span class="bar-label"><span class="bk${isActive?' on':''}">${isActive?'\u2713':''}</span>${d.label}</span>
             <span class="bar-badge">${fmtMoney(d.net)} บาท</span>
           </div>
           <div class="bar-track">
@@ -1701,12 +1715,12 @@ footer{max-width:1440px; margin:0 auto; padding:0 24px 40px; color:var(--text-fa
         const cblock = '<div class="br-sub">การชี้แจง</div><div class="br-bar thin">'+cbar+'</div><div class="br-leg">'+cleg+'</div>';
         const act = sel.includes(b.name);
         return '<button type="button" class="br-card'+(act?' active':'')+((sel.length&&!act)?' dim':'')+'" style="--c:'+(BR_COLOR[b.name]||'#3A44C4')+'" data-br="'+encodeURIComponent(b.name)+'" aria-pressed="'+act+'">'
-          +'<div class="br-name"><span class="br-dot"></span>'+b.name+'</div>'
+          +'<div class="br-name"><span class="ck"></span>'+b.name+'</div>'
           +'<div class="br-big">'+fmtInt(b.count)+' <small>ราย</small></div>'
           +'<div class="br-money"><span>฿'+fmtInt(b.net)+'</span><span class="br-fc">คาดการณ์ ฿'+fmtInt(b.fc)+'</span></div>'
           +'<div class="br-bar">'+bar+'</div><div class="br-leg">'+leg+'</div>'+cblock+'</button>';
       }).join('');
-      return '<div class="br-kong"><button type="button" class="br-kong-bar" data-kong="'+encodeURIComponent(k)+'" style="background:'+KONGC(k)+'" title="กดเพื่อเลือก/ยกเลิกทุกสาขาในกอง">'+k+'<small>'+list.length+' สาขา</small><small>฿'+fmtInt(tot)+'</small></button><div class="br-grid">'+cards+'</div></div>';
+      return '<div class="br-kong"><button type="button" class="br-kong-bar" data-kong="'+encodeURIComponent(k)+'" style="background:'+KONGC(k)+'" title="กดเพื่อเลือก/ยกเลิกทุกสาขาในกอง">'+window.__clar.kck(sel,list.map(b=>b.name),KONGC(k))+k+'<small>'+list.length+' สาขา</small><small>฿'+fmtInt(tot)+'</small></button><div class="br-grid">'+cards+'</div></div>';
     }).join('');
     const wrap = document.getElementById('br-body');
     wrap.innerHTML = html;
@@ -2184,7 +2198,7 @@ footer{max-width:1440px; margin:0 auto; padding:0 24px 40px; color:var(--text-fa
       return `
         <button type="button" class="vbar-row${isActive?' active':''}" data-vdim="${excludeKey}" data-vval="${encodeURIComponent(r.label)}">
           <div class="vbar-label-line">
-            <span class="vbar-label">${r.label}</span>
+            <span class="vbar-label"><span class="bk${isActive?' on':''}">${isActive?'\u2713':''}</span>${r.label}</span>
             <span class="vbar-diff" style="color:${diffColor}">${diffTxt}</span>
           </div>
           <div class="vbar-track-pair">
@@ -2350,7 +2364,7 @@ footer{max-width:1440px; margin:0 auto; padding:0 24px 40px; color:var(--text-fa
         const cleg = cls.map(([c,v]) => '<div><i style="background:'+(cc[c]||'#8A8A8A')+'"></i><span>'+c+'</span><b>'+vfmtInt(v.c)+' ราย</b><span class="m">฿'+vfmtInt(v.n)+'</span></div>').join('');
         const act = sel.includes(b.name);
         return '<button type="button" class="br-card'+(act?' active':'')+((sel.length&&!act)?' dim':'')+'" style="--c:'+((window.__clar.br||{})[b.name]||'#3A44C4')+'" data-vbr="'+encodeURIComponent(b.name)+'" aria-pressed="'+act+'">'
-          +'<div class="br-name"><span class="br-dot"></span>'+b.name+'</div>'
+          +'<div class="br-name"><span class="ck"></span>'+b.name+'</div>'
           +'<div class="br-big">฿'+vfmtInt(b.nw)+' <small>เดือนใหม่</small></div>'
           +'<div class="br-money"><span style="color:'+dcol+'">'+dtxt+'</span><span style="font-weight:500;opacity:.7">จาก ฿'+vfmtInt(b.old)+'</span></div>'
           +'<div class="br-pair"><em>เก่า</em><div class="br-bar thin"><span style="width:'+(b.old/maxV*100)+'%;background:#9aa3c7"></span></div></div>'
@@ -2361,7 +2375,7 @@ footer{max-width:1440px; margin:0 auto; padding:0 24px 40px; color:var(--text-fa
           +'<div class="br-sub">การชี้แจง (เดือนใหม่)</div><div class="br-bar thin">'+cbar+'</div><div class="br-leg">'+cleg+'</div></button>';
       }).join('');
       const td = Math.round((tNew-tOld)*100)/100;
-      return '<div class="br-kong"><button type="button" class="br-kong-bar" data-kong="'+encodeURIComponent(k)+'" style="background:'+KONGC(k)+'" title="กดเพื่อเลือก/ยกเลิกทุกสาขาในกอง">'+k+'<small>'+list.length+' สาขา</small><small>฿'+vfmtInt(tNew)+'</small><small style="color:'+(td<=0?'#9ff0c8':'#ffb3b3')+'">'+(td<0?'▼ ':td>0?'▲ ':'')+vfmtInt(Math.abs(td))+'</small></button><div class="br-grid">'+cards+'</div></div>';
+      return '<div class="br-kong"><button type="button" class="br-kong-bar" data-kong="'+encodeURIComponent(k)+'" style="background:'+KONGC(k)+'" title="กดเพื่อเลือก/ยกเลิกทุกสาขาในกอง">'+window.__clar.kck(sel,list.map(b=>b.name),KONGC(k))+k+'<small>'+list.length+' สาขา</small><small>฿'+vfmtInt(tNew)+'</small><small style="color:'+(td<=0?'#9ff0c8':'#ffb3b3')+'">'+(td<0?'▼ ':td>0?'▲ ':'')+vfmtInt(Math.abs(td))+'</small></button><div class="br-grid">'+cards+'</div></div>';
     }).join('');
     const wrap = document.getElementById('vbr-body');
     wrap.innerHTML = html;
