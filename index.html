@@ -193,6 +193,14 @@ details:not([open]) > .zsum .ztog{background:#fff;color:#3A44C4;box-shadow:0 2px
 details:not([open]) > .zsum .ztog::before{content:"\25BC";background:#3A44C4;color:#fff;}
 details:not([open]) > .zsum .ztog::after{content:"คลี่ออก";}
 .clar-zone .zsum:hover .ztog{filter:brightness(1.08);}
+.alert-det{margin-top:12px;border-top:1px solid #F5B79A;padding-top:4px;}
+.alert-det .zsum{margin:6px 0 4px;padding:8px 6px;border-radius:12px;display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;user-select:none;}
+.alert-det .zsum::-webkit-details-marker{display:none;}
+.alert-det .zsum:hover{background:rgba(58,68,196,.07);}
+.alert-det .zsum:focus-visible{outline:3px solid #8C96E8;outline-offset:-3px;}
+.alert-sum-title{font-size:15px;font-weight:800;color:var(--text);}
+.alert-det .alert-gl-list{margin-top:4px;border-top:none;}
+.alert-det .alert-list-heading{display:none;}
 @media (max-width:640px){.ztog{padding:5px 10px;}.clar-zone .zsum .hint{display:none;}}
 .clar-chip.active .dot{background:#fff;}
 .clar-chip:focus-visible{outline:3px solid color-mix(in srgb,var(--c) 45%,transparent);outline-offset:2px;}
@@ -596,21 +604,21 @@ footer{max-width:1440px; margin:0 auto; padding:0 24px 40px; color:var(--text-fa
   </section>
 
   <section id="verify-clar-zone" class="clar-zone">
-    <details open>
+    <details>
       <summary class="zsum"><h2>การชี้แจง</h2><span class="zbadge" id="verify-clar-badge"></span><span class="hint">กดปุ่มเพื่อกรองข้อมูลทั้งหน้า (เลือกได้หลายแบบ) &middot; กดซ้ำเพื่อยกเลิก</span><span class="ztog" aria-hidden="true"></span></summary>
       <div class="clar-chips" id="verify-clar-chips"></div>
     </details>
   </section>
 
   <section id="verify-gl-zone" class="clar-zone">
-    <details open>
+    <details>
       <summary class="zsum"><h2>ชื่อ GL</h2><span class="zbadge" id="verify-gl-badge"></span><span class="hint">เลือกได้หลายค่า &middot; ปุ่มที่เลือกสีสด ที่ไม่ได้เลือกสีจาง</span><span class="ztog" aria-hidden="true"></span></summary>
       <div class="clar-chips" id="verify-gl-chips"></div>
     </details>
   </section>
 
   <section id="verify-grp-zone" class="clar-zone">
-    <details open>
+    <details>
       <summary class="zsum"><h2>กลุ่มดำเนินการ</h2><span class="zbadge" id="verify-grp-badge"></span><span class="hint">เลือกได้หลายค่า &middot; ปุ่มที่เลือกสีสด ที่ไม่ได้เลือกสีจาง</span><span class="ztog" aria-hidden="true"></span></summary>
       <div class="clar-chips" id="verify-grp-chips"></div>
     </details>
@@ -812,27 +820,30 @@ footer{max-width:1440px; margin:0 auto; padding:0 24px 40px; color:var(--text-fa
           <span class="af-label">คาดการณ์รวม (ยอดกลุ่ม "ดำเนินการเสร็จสิ้นแล้ว" ทุก GL)<small id="alert-forecast-sub">-</small></span>
           <span class="af-amt"><span id="alert-forecast-amt">-</span><small>บาท</small></span>
         </div>
-        <div id="alert-groups-list" class="alert-gl-list"></div>
+        <details class="alert-det" id="alert-det">
+          <summary class="zsum alert-sum"><span class="alert-sum-title">รายละเอียด GL ที่ยอดเกิน 1,000,000 บาท <span id="alert-sum-n"></span></span><span class="ztog" aria-hidden="true"></span></summary>
+          <div id="alert-groups-list" class="alert-gl-list"></div>
+        </details>
       </div>
     </div>
   </section>
 
   <section id="main-clar-zone" class="clar-zone">
-    <details open>
+    <details>
       <summary class="zsum"><h2>การชี้แจง</h2><span class="zbadge" id="main-clar-badge"></span><span class="hint">กดปุ่มเพื่อกรองข้อมูลทั้งหน้า (เลือกได้หลายแบบ) &middot; กดซ้ำเพื่อยกเลิก</span><span class="ztog" aria-hidden="true"></span></summary>
       <div class="clar-chips" id="main-clar-chips"></div>
     </details>
   </section>
 
   <section id="main-gl-zone" class="clar-zone">
-    <details open>
+    <details>
       <summary class="zsum"><h2>ชื่อ GL</h2><span class="zbadge" id="main-gl-badge"></span><span class="hint">เลือกได้หลายค่า &middot; ปุ่มที่เลือกสีสด ที่ไม่ได้เลือกสีจาง</span><span class="ztog" aria-hidden="true"></span></summary>
       <div class="clar-chips" id="main-gl-chips"></div>
     </details>
   </section>
 
   <section id="main-grp-zone" class="clar-zone">
-    <details open>
+    <details>
       <summary class="zsum"><h2>กลุ่มดำเนินการ</h2><span class="zbadge" id="main-grp-badge"></span><span class="hint">เลือกได้หลายค่า &middot; ปุ่มที่เลือกสีสด ที่ไม่ได้เลือกสีจาง</span><span class="ztog" aria-hidden="true"></span></summary>
       <div class="clar-chips" id="main-grp-chips"></div>
     </details>
@@ -1807,6 +1818,8 @@ footer{max-width:1440px; margin:0 auto; padding:0 24px 40px; color:var(--text-fa
       .sort((a,b) => b[1]-a[1]);
 
     const listEl = document.getElementById('alert-groups-list');
+    document.getElementById('alert-sum-n').textContent = glSorted.length ? '(' + glSorted.length + ' GL)' : '';
+    document.getElementById('alert-det').hidden = !glSorted.length;
     if (glSorted.length){
       listEl.innerHTML = '<div class="alert-list-heading">GL ที่ยอดเกิน 1,000,000 บาท (พร้อมคาดการณ์จากยอด "ดำเนินการเสร็จสิ้นแล้ว")</div>' +
         glSorted.map(([g,amt]) => {
