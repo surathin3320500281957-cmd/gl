@@ -172,35 +172,46 @@ select.filter-select:hover{border-color:#8A8578;}
 .zsum h2{margin:0;font-size:18px;}
 .zsum h2::before{content:'\25BE  ';opacity:.6;}
 details:not([open]) > .zsum h2::before{content:'\25B8  ';}
-.zbadge{background:#3A44C4;color:#fff;border-radius:99px;font-size:12px;font-weight:800;padding:1px 10px;}
+.zbadge{background:var(--z,#3A44C4);color:#fff;border-radius:99px;font-size:12px;font-weight:800;padding:1px 10px;}
 .zbadge:empty{display:none;}
 .br-kong-bar{border:0;cursor:pointer;font-family:inherit;}
 .br-kong-bar:hover{filter:brightness(1.12);}
-.clar-zone details{border:2px solid #C9CFF5;border-radius:16px;background:rgba(58,68,196,.04);padding:0 14px 12px;transition:border-color .15s,background .15s;}
-.clar-zone details[open]{border-color:#8C96E8;}
+.clar-zone details{border:2px solid color-mix(in srgb,var(--z,var(--z,#3A44C4)) 38%,#fff);border-radius:16px;background:color-mix(in srgb,var(--z,var(--z,#3A44C4)) 5%,transparent);padding:0 14px 12px;transition:border-color .15s,background .15s;}
+.clar-zone details[open]{border-color:color-mix(in srgb,var(--z,var(--z,#3A44C4)) 60%,#fff);}
 .clar-zone .zsum{margin:0 -14px 10px;padding:11px 14px;border-radius:14px 14px 0 0;user-select:none;}
 .clar-zone details:not([open]) .zsum{margin-bottom:0;border-radius:14px;}
-.clar-zone .zsum:hover{background:rgba(58,68,196,.09);}
-.clar-zone .zsum:focus-visible{outline:3px solid #8C96E8;outline-offset:-3px;}
+.clar-zone .zsum:hover{background:color-mix(in srgb,var(--z,var(--z,#3A44C4)) 13%,transparent);}
+.clar-zone .zsum:focus-visible{outline:3px solid color-mix(in srgb,var(--z,var(--z,#3A44C4)) 60%,#fff);outline-offset:-3px;}
 .clar-zone .zsum h2::before,.clar-zone details:not([open]) .zsum h2::before,.clar-zone details:not([open]) > .zsum h2::before{content:none !important;}
 .clar-zone details:not([open]){padding-bottom:0;}
-.ztog{margin-left:auto;display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:800;white-space:nowrap;border:2px solid #3A44C4;transition:background .12s,color .12s;}
+.ztog{margin-left:auto;display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:800;white-space:nowrap;border:2px solid var(--z,#3A44C4);transition:background .12s,color .12s;}
 .ztog::before{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;font-size:11px;line-height:1;}
-details[open] > .zsum .ztog{background:#3A44C4;color:#fff;}
-details[open] > .zsum .ztog::before{content:"\25B2";background:#fff;color:#3A44C4;}
+details[open] > .zsum .ztog{background:var(--z,#3A44C4);color:#fff;}
+details[open] > .zsum .ztog::before{content:"\25B2";background:#fff;color:var(--z,#3A44C4);}
 details[open] > .zsum .ztog::after{content:"พับเก็บ";}
-details:not([open]) > .zsum .ztog{background:#fff;color:#3A44C4;box-shadow:0 2px 8px rgba(58,68,196,.28);}
-details:not([open]) > .zsum .ztog::before{content:"\25BC";background:#3A44C4;color:#fff;}
+details:not([open]) > .zsum .ztog{background:#fff;color:var(--z,#3A44C4);box-shadow:0 2px 8px color-mix(in srgb,var(--z,var(--z,#3A44C4)) 38%,transparent);}
+details:not([open]) > .zsum .ztog::before{content:"\25BC";background:var(--z,#3A44C4);color:#fff;}
 details:not([open]) > .zsum .ztog::after{content:"คลี่ออก";}
 .clar-zone .zsum:hover .ztog{filter:brightness(1.08);}
 .alert-det{margin-top:12px;border-top:1px solid #F5B79A;padding-top:4px;}
 .alert-det .zsum{margin:6px 0 4px;padding:8px 6px;border-radius:12px;display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;user-select:none;}
 .alert-det .zsum::-webkit-details-marker{display:none;}
-.alert-det .zsum:hover{background:rgba(58,68,196,.07);}
-.alert-det .zsum:focus-visible{outline:3px solid #8C96E8;outline-offset:-3px;}
+.alert-det .zsum:hover{background:color-mix(in srgb,var(--z,var(--z,#3A44C4)) 11%,transparent);}
+.alert-det .zsum:focus-visible{outline:3px solid color-mix(in srgb,var(--z,var(--z,#3A44C4)) 60%,#fff);outline-offset:-3px;}
 .alert-sum-title{font-size:15px;font-weight:800;color:var(--text);}
 .alert-det .alert-gl-list{margin-top:4px;border-top:none;}
 .alert-det .alert-list-heading{display:none;}
+.z-clar{--z:#6D28D9;} .z-gl{--z:#1D4ED8;} .z-grp{--z:#059669;} .z-br{--z:#0891B2;} .z-alert{--z:#EA580C;}
+.clar-zone details{border-left-width:9px;border-left-color:var(--z);}
+.clar-zone .zsum h2,.alert-det .alert-sum-title{color:var(--z);}
+.clar-zone details[open] > .zsum{background:color-mix(in srgb,var(--z) 9%,transparent);}
+.clar-zone details.has-filter{border-color:var(--z);border-width:3px;border-left-width:9px;box-shadow:0 0 0 4px color-mix(in srgb,var(--z) 22%,transparent);}
+.clar-zone details.has-filter > .zsum{background:color-mix(in srgb,var(--z) 16%,transparent);}
+.alert-det{border-top:0;border:2px solid color-mix(in srgb,var(--z) 40%,#fff);border-left:9px solid var(--z);border-radius:14px;padding:0 10px 8px;background:color-mix(in srgb,var(--z) 5%,transparent);}
+.alert-det .zsum{margin:0 -10px 4px;padding:9px 10px;}
+.alert-det[open] > .zsum{background:color-mix(in srgb,var(--z) 10%,transparent);}
+.br-zone.clar-zone{max-width:none;margin:18px 0 22px;padding:0;}
+.br-zone details > .br-head{margin:2px 0 4px;}
 @media (max-width:640px){.ztog{padding:5px 10px;}.clar-zone .zsum .hint{display:none;}}
 .clar-chip.active .dot{background:#fff;}
 .clar-chip:focus-visible{outline:3px solid color-mix(in srgb,var(--c) 45%,transparent);outline-offset:2px;}
@@ -603,21 +614,21 @@ footer{max-width:1440px; margin:0 auto; padding:0 24px 40px; color:var(--text-fa
     <div class="cards" id="verify-cards"></div>
   </section>
 
-  <section id="verify-clar-zone" class="clar-zone">
+  <section id="verify-clar-zone" class="clar-zone z-clar">
     <details>
       <summary class="zsum"><h2>การชี้แจง</h2><span class="zbadge" id="verify-clar-badge"></span><span class="hint">กดปุ่มเพื่อกรองข้อมูลทั้งหน้า (เลือกได้หลายแบบ) &middot; กดซ้ำเพื่อยกเลิก</span><span class="ztog" aria-hidden="true"></span></summary>
       <div class="clar-chips" id="verify-clar-chips"></div>
     </details>
   </section>
 
-  <section id="verify-gl-zone" class="clar-zone">
+  <section id="verify-gl-zone" class="clar-zone z-gl">
     <details>
       <summary class="zsum"><h2>ชื่อ GL</h2><span class="zbadge" id="verify-gl-badge"></span><span class="hint">เลือกได้หลายค่า &middot; ปุ่มที่เลือกสีสด ที่ไม่ได้เลือกสีจาง</span><span class="ztog" aria-hidden="true"></span></summary>
       <div class="clar-chips" id="verify-gl-chips"></div>
     </details>
   </section>
 
-  <section id="verify-grp-zone" class="clar-zone">
+  <section id="verify-grp-zone" class="clar-zone z-grp">
     <details>
       <summary class="zsum"><h2>กลุ่มดำเนินการ</h2><span class="zbadge" id="verify-grp-badge"></span><span class="hint">เลือกได้หลายค่า &middot; ปุ่มที่เลือกสีสด ที่ไม่ได้เลือกสีจาง</span><span class="ztog" aria-hidden="true"></span></summary>
       <div class="clar-chips" id="verify-grp-chips"></div>
@@ -627,6 +638,7 @@ footer{max-width:1440px; margin:0 auto; padding:0 24px 40px; color:var(--text-fa
   <section id="verify-br-zone" class="br-zone">
     <div class="br-head">
       <h2>สาขา (สคจ./สคล.) เทียบเดือนก่อน</h2>
+      <span class="zbadge" id="verify-br-badge"></span>
       <button type="button" class="clar-all" id="vbr-clear">ล้างที่เลือก</button>
       <span class="hint">กดการ์ดเพื่อกรองทั้งหน้า (เลือกได้หลายสาขา) &middot; ▼ เขียว = ยอดลดลง (ดี), ▲ แดง = ยอดเพิ่มขึ้น &middot; "โอนออกแล้ว" = มีเดือนก่อนแต่ไม่มีเดือนนี้ &middot; การชี้แจงนับเฉพาะเดือนใหม่</span>
     </div>
@@ -820,7 +832,7 @@ footer{max-width:1440px; margin:0 auto; padding:0 24px 40px; color:var(--text-fa
           <span class="af-label">คาดการณ์รวม (ยอดกลุ่ม "ดำเนินการเสร็จสิ้นแล้ว" ทุก GL)<small id="alert-forecast-sub">-</small></span>
           <span class="af-amt"><span id="alert-forecast-amt">-</span><small>บาท</small></span>
         </div>
-        <details class="alert-det" id="alert-det">
+        <details class="alert-det z-alert" id="alert-det">
           <summary class="zsum alert-sum"><span class="alert-sum-title">รายละเอียด GL ที่ยอดเกิน 1,000,000 บาท <span id="alert-sum-n"></span></span><span class="ztog" aria-hidden="true"></span></summary>
           <div id="alert-groups-list" class="alert-gl-list"></div>
         </details>
@@ -828,21 +840,21 @@ footer{max-width:1440px; margin:0 auto; padding:0 24px 40px; color:var(--text-fa
     </div>
   </section>
 
-  <section id="main-clar-zone" class="clar-zone">
+  <section id="main-clar-zone" class="clar-zone z-clar">
     <details>
       <summary class="zsum"><h2>การชี้แจง</h2><span class="zbadge" id="main-clar-badge"></span><span class="hint">กดปุ่มเพื่อกรองข้อมูลทั้งหน้า (เลือกได้หลายแบบ) &middot; กดซ้ำเพื่อยกเลิก</span><span class="ztog" aria-hidden="true"></span></summary>
       <div class="clar-chips" id="main-clar-chips"></div>
     </details>
   </section>
 
-  <section id="main-gl-zone" class="clar-zone">
+  <section id="main-gl-zone" class="clar-zone z-gl">
     <details>
       <summary class="zsum"><h2>ชื่อ GL</h2><span class="zbadge" id="main-gl-badge"></span><span class="hint">เลือกได้หลายค่า &middot; ปุ่มที่เลือกสีสด ที่ไม่ได้เลือกสีจาง</span><span class="ztog" aria-hidden="true"></span></summary>
       <div class="clar-chips" id="main-gl-chips"></div>
     </details>
   </section>
 
-  <section id="main-grp-zone" class="clar-zone">
+  <section id="main-grp-zone" class="clar-zone z-grp">
     <details>
       <summary class="zsum"><h2>กลุ่มดำเนินการ</h2><span class="zbadge" id="main-grp-badge"></span><span class="hint">เลือกได้หลายค่า &middot; ปุ่มที่เลือกสีสด ที่ไม่ได้เลือกสีจาง</span><span class="ztog" aria-hidden="true"></span></summary>
       <div class="clar-chips" id="main-grp-chips"></div>
@@ -852,6 +864,7 @@ footer{max-width:1440px; margin:0 auto; padding:0 24px 40px; color:var(--text-fa
   <section id="main-br-zone" class="br-zone">
     <div class="br-head">
       <h2>สาขา (สคจ./สคล.)</h2>
+      <span class="zbadge" id="main-br-badge"></span>
       <button type="button" class="clar-all" id="br-clear">ล้างที่เลือก</button>
       <span class="hint">กดการ์ดเพื่อกรองข้อมูลทั้งหน้า (เลือกได้หลายสาขา) &middot; แท่งบนแบ่งตามชื่อ GL, แท่งล่างแบ่งตามการชี้แจง &middot; "คาดการณ์" = ยอดกลุ่ม "ดำเนินการเสร็จสิ้นแล้ว"</span>
     </div>
@@ -1751,6 +1764,7 @@ footer{max-width:1440px; margin:0 auto; padding:0 24px 40px; color:var(--text-fa
       }).join('');
       return '<div class="br-kong"><button type="button" class="br-kong-bar" data-kong="'+encodeURIComponent(k)+'" style="background:'+KONGC(k)+'" title="กดเพื่อเลือก/ยกเลิกทุกสาขาในกอง">'+window.__clar.kck(sel,list.map(b=>b.name),KONGC(k))+k+'<small>'+list.length+' สาขา</small><small>฿'+fmtInt(tot)+'</small></button><div class="br-grid">'+cards+'</div></div>';
     }).join('');
+    document.getElementById('main-br-badge').textContent = sel.length ? ('เลือก ' + sel.length) : '';
     const wrap = document.getElementById('br-body');
     wrap.innerHTML = html;
     wrap.querySelectorAll('.br-kong-bar').forEach(bt => bt.addEventListener('click', () => {
@@ -2408,6 +2422,7 @@ footer{max-width:1440px; margin:0 auto; padding:0 24px 40px; color:var(--text-fa
       const td = Math.round((tNew-tOld)*100)/100;
       return '<div class="br-kong"><button type="button" class="br-kong-bar" data-kong="'+encodeURIComponent(k)+'" style="background:'+KONGC(k)+'" title="กดเพื่อเลือก/ยกเลิกทุกสาขาในกอง">'+window.__clar.kck(sel,list.map(b=>b.name),KONGC(k))+k+'<small>'+list.length+' สาขา</small><small>฿'+vfmtInt(tNew)+'</small><small style="color:'+(td<=0?'#9ff0c8':'#ffb3b3')+'">'+(td<0?'▼ ':td>0?'▲ ':'')+vfmtInt(Math.abs(td))+'</small></button><div class="br-grid">'+cards+'</div></div>';
     }).join('');
+    document.getElementById('verify-br-badge').textContent = sel.length ? ('เลือก ' + sel.length) : '';
     const wrap = document.getElementById('vbr-body');
     wrap.innerHTML = html;
     wrap.querySelectorAll('.br-kong-bar').forEach(bt => bt.addEventListener('click', () => {
@@ -2659,5 +2674,16 @@ footer{max-width:1440px; margin:0 auto; padding:0 24px 40px; color:var(--text-fa
 </script>
 
 
+<script>
+(function(){
+  // ไฮไลต์โซนที่มีตัวกรองค้างอยู่ (ป้าย "เลือก n" มีข้อความ) แม้พับเก็บอยู่
+  document.querySelectorAll('.clar-zone .zbadge').forEach(function(bd){
+    var det = bd.closest('details');
+    function sync(){ det.classList.toggle('has-filter', bd.textContent.trim() !== ''); }
+    new MutationObserver(sync).observe(bd, {childList:true, characterData:true, subtree:true});
+    sync();
+  });
+})();
+</script>
 </body>
 </html>
